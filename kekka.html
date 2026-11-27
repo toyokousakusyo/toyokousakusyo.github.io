@@ -44,10 +44,11 @@ main{max-width:980px;margin:0 auto;padding:18px;display:grid;grid-template-colum
  .cm{break-inside:avoid}
  #msg{display:none!important}
 }
+#gsel button{opacity:.55}#gsel button.on{opacity:1;font-weight:800;outline:2px solid #f36a21}@media print{#gsel{display:none}}
 </style>
 </head>
 <body>
-<header><h1>📮 キッズファクトリー アンケート結果</h1><button id="re">🔄 更新</button><button id="csv">⬇ CSV</button><button id="pr">🖨 印刷</button><label class="per">集計期間 <input type="date" id="dFrom" value="2026-11-28"> 〜 <input type="date" id="dTo"></label><span class="ex" id="ex"></span><span class="n">回答 <b id="tot">-</b> 件</span><div class="pdate" id="pdate"></div></header>
+<header><h1>📮 キッズファクトリー アンケート結果</h1><button id="re">🔄 更新</button> <span id="gsel"><button data-g="all" class="on">全体</button><button data-g="kid">こども</button><button data-g="adult">おとな</button></span><button id="csv">⬇ CSV</button><button id="pr">🖨 印刷</button><label class="per">集計期間 <input type="date" id="dFrom" value="2026-11-28"> 〜 <input type="date" id="dTo"></label><span class="ex" id="ex"></span><span class="n">回答 <b id="tot">-</b> 件</span><div class="pdate" id="pdate"></div></header>
 <div id="msg">よみこみ中…</div>
 <main id="main"></main>
 <script>
@@ -55,32 +56,46 @@ const DB='https://toyo-game-default-rtdb.asia-southeast1.firebasedatabase.app';
 let rows=[],ALL=[];
 function ms(v,end){if(!v)return null;const t=new Date(v+'T'+(end?'23:59:59.999':'00:00:00')+'+09:00').getTime();return isNaN(t)?null:t}
 function applyF(){const f=ms(document.getElementById('dFrom').value,0),t=ms(document.getElementById('dTo').value,1);rows=ALL.filter(r=>(f==null||r.t>=f)&&(t==null||r.t<=t));const n=ALL.length-rows.length;document.getElementById('ex').textContent=n>0?'期間外の '+n+' 件（テスト回答など）は集計に入れていません':'';render()}
+const KIDS=['未就学','小学1〜3年','小学4〜6年','中学生'];
+let G='all';
 const ORDER={
  fun:['キーホルダーづくり','アイシングクッキー','ガチャガチャ','あそび場','マルシェ','ゲーム','工場見学'],
  game:['TOYODASH','パイプ大作戦','TOYOカート','ドキドキ面接','東洋ファイター','とよっとドロップ','TOYOBLAST','あそんでない'],
- star:['5','4','3','2'], again:['ぜったい くる！','たぶん','わからない'],
- know:['チラシ','学校','Instagram','YouTube','ホームページ','知人・友人','通りがかり','その他'],
- who:['家族','ともだち','ひとり','学校・習い事'],
+ star:['5','4','3','2','1'], again:['ぜったいくる！','くる！','もしかしたらくる','こない','ぜひ来たい','来たい','どちらともいえない','来ない'],
+ know:['公式HP','チラシ','市のLINE','東洋工作所のSNS','口コミ','その他'],
+ rec:['こんどはいっしょにきたい！','オススメしたい','おはなしする','おはなししない','ぜひすすめたい','すすめたい','どちらともいえない','すすめない'],
+ nm:['1回','2回','3回以上','ない','わからない'],
+ chair:['5','4','3','2','1','すわってない','座っていない'],
+ color:['オレンジ','水色','青緑','黒','その他','特になし'],
+ buy:['購入したい','楽天市場を覗いてみたい','どちらとも思わない','購入したくない'],
+ sex:['男性','女性','回答しない','ないしょ'],
+ cnt:['初めて','2回','3回','4回','5回以上'],
  num:['ひとり','2人','3人','4人','5人以上'],
- next:['ゲーム対戦','ゲームづくり','ものづくり','工場見学','あそび場','マルシェ','その他'],
- age:['未就学','小学1〜3年','小学4〜6年','中学生','高校生','おとな','中学生以上']};
-const LBL={star:{'5':'😆 さいこう','4':'😊 たのしい','3':'🙂 ふつう','2':'😐 いまいち'}};
-const TITLE={fun:'たのしかったもの（複数）',game:'いちばん好きなゲーム',star:'満足度',again:'また来たい？',know:'何で知ったか（複数）',next:'次のイベントでやってほしいこと（複数）',who:'だれと来たか（複数）',num:'何人で来たか',age:'年れい'};
-function count(k){const c={};ORDER[k].forEach(x=>c[x]=0);rows.forEach(r=>{let v=r[k];if(v==null||v==='')return;(Array.isArray(v)?v:[v]).forEach(x=>{x=String(x);c[x]=(c[x]||0)+1})});return c}
-function box(k){const c=count(k),mx=Math.max(1,...Object.values(c)),n=rows.filter(r=>r[k]&&r[k].length!==0).length;
- return '<div class="box"><h2>'+TITLE[k]+' <small style="color:#999">（'+n+'人）</small></h2>'+Object.keys(c).map(x=>'<div class="row"><span>'+((LBL[k]||{})[x]||x)+'</span><div class="bar"><i style="width:'+(c[x]/mx*100)+'%"></i></div><span>'+c[x]+'</span></div>').join('')+'</div>'}
+ next:['ゲーム大会','ゲームづくり','ものづくり','工場見学','あそび場','マルシェ','その他'],
+ age:['未就学','小学1〜3年','小学4〜6年','中学生','高校生・大学生','20代','30代','40代','50代','60代以上']};
+const SL={kid:{'5':'😆 さいこう','4':'😄 めっちゃたのしかった','3':'😊 たのしかった','2':'🙂 ふつう','1':'😐 たのしくなかった'},adult:{'5':'😆 とても満足','4':'😊 満足','3':'🙂 ふつう','2':'😐 やや不満','1':'😞 不満'},all:{'5':'5（いちばん良い）','4':'4','3':'3','2':'2','1':'1'}};
+const TITLE={fun:'楽しかったこと・印象に残ったこと（複数）',rec:'友だちにすすめたい？',sex:'性別',nm:'ナイトマーケットに来た回数',chair:'ドラム缶テーブル・チェアの座り心地',color:'お気に入りのカラー（複数・おとな）',buy:'ドラム缶家具を購入したいか（おとな）',game:'いちばん好きなゲーム',star:'満足度',again:'また来たい？',know:'何で知ったか（複数・おとな）',cnt:'東洋工作所に来たのは何回目（おとな）',next:'次のイベントでやってほしいこと（複数）',num:'何人で来たか（おとな）',age:'年れい'};
+const KO={again:['ぜったいくる！','くる！','もしかしたらくる','こない'],rec:['こんどはいっしょにきたい！','オススメしたい','おはなしする','おはなししない'],nm:['1回','2回','3回以上','ない','わからない'],chair:['5','4','3','2','すわってない']},AO={again:['ぜひ来たい','来たい','どちらともいえない','来ない'],rec:['ぜひすすめたい','すすめたい','どちらともいえない','すすめない'],nm:['1回','2回','3回以上','ない'],chair:['5','4','3','2','1','座っていない']};
+const CHL={kid:{'5':'😆 すごくよかった','4':'😊 よかった','3':'🙂 ふつう','2':'😐 いまいち'},adult:{'5':'非常に満足','4':'満足','3':'普通','2':'不満','1':'非常に不満'}};
+const isKid=r=>KIDS.includes(r.age);
+function count(k,rs){const c={};rs.forEach(r=>{let v=r[k];if(v==null||v==='')return;(Array.isArray(v)?v:[v]).forEach(x=>{x=String(x);c[x]=(c[x]||0)+1})});return c}
+function box(k,rs,lbl,ord){rs=rs||rows;const c=count(k,rs),mx=Math.max(1,...Object.values(c)),n=rs.filter(r=>r[k]&&r[k].length!==0).length;
+ return '<div class="box"><h2>'+TITLE[k]+' <small style="color:#999">（'+n+'人）</small></h2>'+(ord||ORDER[k]).concat(Object.keys(c).filter(z=>!(ord||ORDER[k]).includes(z)&&c[z])).map(x=>'<div class="row"><span>'+((lbl||{})[x]||x)+'</span><div class="bar"><i style="width:'+((c[x]||0)/mx*100)+'%"></i></div><span>'+(c[x]||0)+'</span></div>').join('')+'</div>'}
+const avgOf=rs=>{const st=rs.filter(r=>r.star).map(r=>+r.star);return st.length?(st.reduce((a,b)=>a+b,0)/st.length).toFixed(2):'－'};
 function render(){
  document.getElementById('tot').textContent=rows.length;
- if(!rows.length){document.getElementById('msg').textContent='まだ回答はありません。';document.getElementById('main').innerHTML='';return}
+ if(!rows.length){const m=document.getElementById('msg');m.style.display='';m.textContent='まだ回答はありません。';document.getElementById('main').innerHTML='';return}
  document.getElementById('msg').style.display='none';
- const st=rows.filter(r=>r.star).map(r=>+r.star),avg=st.length?(st.reduce((a,b)=>a+b,0)/st.length):0;
- const oth=rows.filter(r=>r.nextOther),esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
- const cms=rows.filter(r=>r.text).sort((a,b)=>b.t-a.t);
- document.getElementById('main').innerHTML=
-  '<div class="box"><h2>満足度の平均（5点満点）</h2><div class="big">'+avg.toFixed(2)+'</div></div>'+box('star')+box('fun')+box('game')+box('again')+box('next')+
-  (oth.length?'<div class="box wide"><h2>次のイベントでやってほしいこと「その他」（'+oth.length+'件）</h2>'+oth.map(r=>'<div class="cm">'+esc(r.nextOther)+'</div>').join('')+'</div>':'')+
-  box('who')+box('num')+box('know')+box('age')+
-  '<div class="box wide"><h2>ひとこと（'+cms.length+'件）</h2>'+(cms.map(r=>'<div class="cm"><small>'+new Date(r.t).toLocaleString('ja-JP')+'</small>'+String(r.text).replace(/[<>&]/g,s=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[s]))+'</div>').join('')||'なし')+'</div>';
+ const kid=rows.filter(isKid),adl=rows.filter(r=>!isKid(r)),rs=G==='kid'?kid:G==='adult'?adl:rows;
+ const esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+ const oth=rs.filter(r=>r.nextOther),cms=rs.filter(r=>r.text).sort((a,b)=>b.t-a.t);
+ let h='<div class="box"><h2>回答数</h2><div class="big">'+rows.length+'</div><div>こども '+kid.length+' 人 ／ おとな '+adl.length+' 人</div></div>'+
+  '<div class="box"><h2>満足度の平均（5点満点）</h2><div>こども：<b style="font-size:26px">'+avgOf(kid)+'</b></div><div>おとな：<b style="font-size:26px">'+avgOf(adl)+'</b></div></div>';
+ if(G!=='adult')h+=box('star',kid,SL.kid).replace('満足度','満足度（こども）')+box('fun',kid).replace('（複数）','（こども・複数）')+box('game',kid)+box('rec',kid,null,KO.rec).replace('？','？（こども）')+box('again',kid,null,KO.again).replace('？','？（こども）')+(kid.some(r=>r.nm)?box('nm',kid,null,KO.nm).replace('回数','回数（こども）'):'')+box('cnt',kid).replace('（おとな）','（こども）')+box('chair',kid,CHL.kid,KO.chair).replace('座り心地','座り心地（こども）')+box('next',kid).replace('（複数）','（こども・複数）');
+ if(G!=='kid')h+=box('star',adl,SL.adult).replace('満足度','満足度（おとな）')+box('fun',adl).replace('（複数）','（おとな・複数）')+box('rec',adl,null,AO.rec).replace('？','？（おとな）')+box('again',adl,null,AO.again).replace('？','？（おとな）')+box('nm',adl,null,AO.nm).replace('回数','回数（おとな）')+box('chair',adl,CHL.adult,AO.chair).replace('座り心地','座り心地（おとな）')+box('color',adl)+(adl.some(r=>r.colorOther)?'<div class="box"><h2>お気に入りのカラー「その他」</h2>'+adl.filter(r=>r.colorOther).map(r=>'<div class="cm">'+esc(r.colorOther)+'</div>').join('')+'</div>':'')+box('buy',adl)+box('know',adl)+(adl.some(r=>r.knowOther)?'<div class="box"><h2>何で知ったか「その他」</h2>'+adl.filter(r=>r.knowOther).map(r=>'<div class="cm">'+esc(r.knowOther)+'</div>').join('')+'</div>':'')+(adl.some(r=>r.cnt)?box('cnt',adl):'')+box('num',adl)+box('next',adl).replace('（複数）','（おとな・複数）')+
+  '';
+ h+=box('sex',rs)+(oth.length?'<div class="box wide"><h2>次のイベントでやってほしいこと「その他」（'+oth.length+'件）</h2>'+oth.map(r=>'<div class="cm">'+(isKid(r)?'【こども】':'【おとな】')+esc(r.nextOther)+'</div>').join('')+'</div>':'')+box('age',rs)+'<div class="box wide"><h2>ひとこと・ご意見（'+cms.length+'件）</h2>'+(cms.map(r=>'<div class="cm"><small>'+new Date(r.t).toLocaleString('ja-JP')+'　'+(isKid(r)?'こども':'おとな')+'・'+esc(r.age||'')+'</small>'+esc(r.text)+'</div>').join('')||'なし')+'</div>';
+ document.getElementById('main').innerHTML=h;
 }
 async function load(){
  const m=document.getElementById('msg');m.style.display='';m.textContent='よみこみ中…';
@@ -89,11 +104,12 @@ async function load(){
 }
 document.getElementById('re').onclick=load;document.getElementById('dFrom').onchange=document.getElementById('dTo').onchange=applyF;document.getElementById('pr').onclick=()=>{document.getElementById('pdate').textContent='集計日時：'+new Date().toLocaleString('ja-JP')+'　／　期間：'+(document.getElementById('dFrom').value||'はじめ')+' 〜 '+(document.getElementById('dTo').value||'いま')+'　／　回答 '+rows.length+' 件';window.print()};window.addEventListener('beforeprint',()=>{document.getElementById('pdate').textContent='集計日時：'+new Date().toLocaleString('ja-JP')+'　／　期間：'+(document.getElementById('dFrom').value||'はじめ')+' 〜 '+(document.getElementById('dTo').value||'いま')+'　／　回答 '+rows.length+' 件'});
 document.getElementById('csv').onclick=()=>{
- const H=['日時','満足度','たのしかったもの','好きなゲーム','また来たい','次にやりたいこと','次にやりたいこと(その他)','だれと来たか','何人で来たか','知ったきっかけ','学年','ひとこと'];
- const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
- const L=[H.map(q).join(',')].concat(rows.sort((a,b)=>a.t-b.t).map(r=>[new Date(r.t).toLocaleString('ja-JP'),r.star,(r.fun||[]).join(' / '),r.game,r.again,(r.next||[]).join(' / '),r.nextOther,(r.who||[]).join(' / '),r.num,(r.know||[]).join(' / '),[].concat(r.age||[]).join(' / '),r.text].map(q).join(',')));
+ const H=['日時','区分','年れい','性別','満足度(5点)','楽しかったこと','好きなゲーム','友だちにすすめたい','また来たい','ナイトマーケットに来た回数','ドラム缶の座り心地(5点)','お気に入りのカラー','カラー(その他)','ドラム缶家具を購入したいか','何で知ったか','何で知ったか(その他)','来た回数','何人で来たか','次にやってほしいこと','次にやってほしいこと(その他)','ひとこと・ご意見'];
+ const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"',j=v=>[].concat(v||[]).join(' / ');
+ const L=[H.map(q).join(',')].concat(rows.slice().sort((a,b)=>a.t-b.t).map(r=>[new Date(r.t).toLocaleString('ja-JP'),isKid(r)?'こども':'おとな',r.age,r.sex,r.star,j(r.fun),r.game,r.rec,r.again,r.nm,r.chair,j(r.color),r.colorOther,r.buy,j(r.know),r.knowOther,r.cnt,r.num,j(r.next),r.nextOther,r.text].map(q).join(',')));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));a.download='kids_factory_enquete.csv';a.click();
 };
+document.querySelectorAll('#gsel button').forEach(b=>b.onclick=()=>{G=b.dataset.g;document.querySelectorAll('#gsel button').forEach(z=>z.classList.toggle('on',z===b));render()});
 load();
 </script>
 </body>

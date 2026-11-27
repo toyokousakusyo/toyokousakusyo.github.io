@@ -378,6 +378,9 @@ footer{background:#1b1d21;color:#aaa;text-align:center;font-size:12px;padding:22
 .cert .who{font-size:28px;font-weight:800;border-bottom:3px solid var(--ink);display:inline-block;min-width:60%;margin:14px 0}
 .cert input{font:inherit;font-size:18px;padding:8px 12px;border-radius:12px;border:3px solid var(--char);width:100%;margin-top:8px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+
+.rkt{display:block;margin-top:6px;color:#bf0000!important;font-weight:800}.rkt a{color:#bf0000;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -515,30 +518,90 @@ footer{background:#1b1d21;color:#aaa;text-align:center;font-size:12px;padding:22
     <p class="lead enq-pre">アンケートに <ruby>答<rt>こた</rt></ruby>えると…？<br><b class="enqhint">🎁 なにか いいことが おきるかも！</b><br><small>11/28（土）キッズファクトリーの<ruby>日<rt>ひ</rt></ruby>に かいきん！</small></p><div class="enq-post"><p class="lead">キッズファクトリーに<ruby>来<rt>き</rt></ruby>てくれた<ruby>人<rt>ひと</rt></ruby>におねがい！<ruby>楽<rt>たの</rt></ruby>しかった？<br>1<ruby>分<rt>ぷん</rt></ruby>で<ruby>終<rt>お</rt></ruby>わるよ！</p><p class="enqgift">🎁 <ruby>答<rt>こた</rt></ruby>えてくれた<ruby>人<rt>ひと</rt></ruby>だけ！<br>じぶんで<ruby>描<rt>か</rt></ruby>いたキャラで ゲームが あそべるように なるよ！</p></div>
     <div class="enqgate" id="enqGate"><button type="button" class="enqbtn" id="enqBtn"><span class="eicicle"></span><span class="ebm">🧊 アンケートは こおりの<ruby>中<rt>なか</rt></ruby>…</span><small class="ebs">11/28（土）かいきん！</small></button></div>
     <form class="enq" id="enqForm" onsubmit="return false">
-      <div class="q"><div class="qt"><b>1</b><span><ruby>楽<rt>たの</rt></ruby>しかったものは どれ？</span><small>いくつでも<ruby>選<rt>えら</rt></ruby>べるよ</small></div>
+      <div class="q qage"><div class="qt"><b>★</b><span>あなたの<ruby>年齢<rt>ねんれい</rt></ruby>は？</span></div>
+        <div class="opts short agesel" data-k="age"><button type="button" data-v="未就学"><span><ruby>未就学<rt>みしゅうがく</rt></ruby></span></button><button type="button" data-v="小学1〜3年"><span><ruby>小学<rt>しょうがく</rt></ruby>1〜3<ruby>年<rt>ねん</rt></ruby></span></button><button type="button" data-v="小学4〜6年"><span><ruby>小学<rt>しょうがく</rt></ruby>4〜6<ruby>年<rt>ねん</rt></ruby></span></button><button type="button" data-v="中学生"><span><ruby>中学生<rt>ちゅうがくせい</rt></ruby></span></button><button type="button" data-v="高校生・大学生"><span>高校生・大学生</span></button><button type="button" data-v="20代"><span>20代</span></button><button type="button" data-v="30代"><span>30代</span></button><button type="button" data-v="40代"><span>40代</span></button><button type="button" data-v="50代"><span>50代</span></button><button type="button" data-v="60代以上"><span>60代以上</span></button></div></div>
+            <div class="grp" data-g="kid" hidden>
+      <div class="q "><div class="qt"><b></b><span>あなたは？</span></div>
+        <div class="opts" data-k="sex"><button type="button" data-v="男性"><span>おとこのこ</span></button><button type="button" data-v="女性"><span>おんなのこ</span></button><button type="button" data-v="ないしょ"><span>ないしょ</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span><ruby>東洋工作所<rt>とうようこうさくしょ</rt></ruby>に <ruby>来<rt>き</rt></ruby>たのは <ruby>何回目<rt>なんかいめ</rt></ruby>？</span></div>
+        <div class="opts" data-k="cnt"><button type="button" data-v="初めて"><span>はじめて</span></button><button type="button" data-v="2回"><span>2<ruby>回目<rt>かいめ</rt></ruby></span></button><button type="button" data-v="3回"><span>3<ruby>回目<rt>かいめ</rt></ruby></span></button><button type="button" data-v="4回"><span>4<ruby>回目<rt>かいめ</rt></ruby></span></button><button type="button" data-v="5回以上"><span>5<ruby>回以上<rt>かいいじょう</rt></ruby></span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>イベントは たのしかった？</span></div>
+        <div class="opts faces" data-k="star"><button type="button" data-v="5">😆<span>さいこう！</span></button><button type="button" data-v="4">😄<span>めっちゃ<br>たのしかった</span></button><button type="button" data-v="3">😊<span>たのしかった</span></button><button type="button" data-v="2">🙂<span>ふつう</span></button><button type="button" data-v="1">😐<span>たのしく<br>なかった</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span><ruby>今回<rt>こんかい</rt></ruby> たのしかったこと・おぼえてることは？</span><small>いくつでも<ruby>選<rt>えら</rt></ruby>べるよ</small></div>
         <div class="opts multi" data-k="fun"><button type="button" data-v="キーホルダーづくり"><span>🔑 キーホルダーづくり</span></button><button type="button" data-v="アイシングクッキー"><span>🍪 アイシングクッキー</span></button><button type="button" data-v="ガチャガチャ"><span>🎰 ガチャガチャ</span></button><button type="button" data-v="あそび場"><span>🛝 あそび<ruby>場<rt>ば</rt></ruby></span></button><button type="button" data-v="マルシェ"><span>🌮 マルシェ</span></button><button type="button" data-v="ゲーム"><span>🎮 ゲーム</span></button><button type="button" data-v="工場見学"><span>🏭 <ruby>工場見学<rt>こうじょうけんがく</rt></ruby></span></button></div></div>
-      <div class="q"><div class="qt"><b>2</b><span>いちばん <ruby>好<rt>す</rt></ruby>きな ゲームは？</span></div>
+      <div class="q "><div class="qt"><b></b><span>いちばん <ruby>好<rt>す</rt></ruby>きな ゲームは？</span></div>
         <div class="opts" data-k="game"><button type="button" data-v="TOYODASH"><span>TOYODASH</span></button><button type="button" data-v="パイプ大作戦"><span>パイプ<ruby>大作戦<rt>だいさくせん</rt></ruby></span></button><button type="button" data-v="TOYOカート"><span>TOYOカート</span></button><button type="button" data-v="ドキドキ面接"><span>ドキドキ<ruby>面接<rt>めんせつ</rt></ruby></span></button><button type="button" data-v="東洋ファイター"><span><ruby>東洋<rt>とうよう</rt></ruby>ファイター</span></button><button type="button" data-v="とよっとドロップ"><span>とよっとドロップ</span></button><button type="button" data-v="TOYOBLAST"><span>TOYOBLAST</span></button><button type="button" data-v="あそんでない"><span>あそんでない</span></button></div></div>
-      <div class="q"><div class="qt"><b>3</b><span><ruby>今日<rt>きょう</rt></ruby>は どうだった？</span></div>
-        <div class="opts faces" data-k="star"><button type="button" data-v="5">😆<span><ruby>最高<rt>さいこう</rt></ruby>！</span></button><button type="button" data-v="4">😊<span><ruby>楽<rt>たの</rt></ruby>しい</span></button><button type="button" data-v="3">🙂<span>ふつう</span></button><button type="button" data-v="2">😐<span>いまいち</span></button></div></div>
-      <div class="q"><div class="qt"><b>4</b><span>また <ruby>来<rt>き</rt></ruby>たい？</span></div>
-        <div class="opts" data-k="again"><button type="button" data-v="ぜったい くる！"><span>ぜったい <ruby>来<rt>く</rt></ruby>る！</span></button><button type="button" data-v="たぶん"><span>たぶん</span></button><button type="button" data-v="わからない"><span>わからない</span></button></div></div>
-      <div class="q"><div class="qt"><b>5</b><span><ruby>次<rt>つぎ</rt></ruby>の イベントで やってほしいことは？</span><small>いくつでも<ruby>選<rt>えら</rt></ruby>べるよ</small></div>
-        <div class="opts multi" data-k="next"><button type="button" data-v="ゲーム対戦"><span>⚔️ ゲーム<ruby>対戦<rt>たいせん</rt></ruby></span></button><button type="button" data-v="ゲームづくり"><span>🎮 ゲームづくり</span></button><button type="button" data-v="ものづくり"><span>🔧 ものづくり・こうさく</span></button><button type="button" data-v="工場見学"><span>🏭 <ruby>工場見学<rt>こうじょうけんがく</rt></ruby></span></button><button type="button" data-v="あそび場"><span>🛝 あそび<ruby>場<rt>ば</rt></ruby></span></button><button type="button" data-v="マルシェ"><span>🌮 マルシェ</span></button><button type="button" data-v="その他"><span>✏️ その<ruby>他<rt>た</rt></ruby></span></button></div>
-        <input type="text" id="nextOther" class="oth" maxlength="60" placeholder="やってほしいことを かいてね" hidden></div>
-      <div class="q"><div class="qt"><b>6</b><span>だれと <ruby>来<rt>き</rt></ruby>たの？</span><small>いくつでも<ruby>選<rt>えら</rt></ruby>べるよ</small></div>
-        <div class="opts multi" data-k="who"><button type="button" data-v="家族"><span>👨‍👩‍👧 <ruby>家族<rt>かぞく</rt></ruby></span></button><button type="button" data-v="ともだち"><span>🧒 ともだち</span></button><button type="button" data-v="ひとり"><span>🚶 ひとり</span></button></div></div>
-      <div class="q"><div class="qt"><b>7</b><span><ruby>何人<rt>なんにん</rt></ruby>で <ruby>来<rt>き</rt></ruby>たの？</span><small>じぶんも ふくめてね</small></div>
-        <div class="opts" data-k="num"><button type="button" data-v="ひとり"><span>ひとり</span></button><button type="button" data-v="2人"><span>2<ruby>人<rt>にん</rt></ruby></span></button><button type="button" data-v="3人"><span>3<ruby>人<rt>にん</rt></ruby></span></button><button type="button" data-v="4人"><span>4<ruby>人<rt>にん</rt></ruby></span></button><button type="button" data-v="5人以上"><span>5<ruby>人<rt>にん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby></span></button></div></div>
-      <div class="q parent"><div class="qt"><b>8</b><span><ruby>何<rt>なに</rt></ruby>で <ruby>知<rt>し</rt></ruby>りましたか？</span><small>いくつでも</small></div>
-        <div class="opts multi" data-k="know"><button type="button" data-v="チラシ"><span>チラシ</span></button><button type="button" data-v="学校"><span><ruby>学校<rt>がっこう</rt></ruby></span></button><button type="button" data-v="Instagram"><span>Instagram</span></button><button type="button" data-v="YouTube"><span>YouTube</span></button><button type="button" data-v="ホームページ"><span>ホームページ</span></button><button type="button" data-v="知人・友人"><span><ruby>知人<rt>ちじん</rt></ruby>・<ruby>友人<rt>ゆうじん</rt></ruby></span></button><button type="button" data-v="通りがかり"><span><ruby>通<rt>とお</rt></ruby>りがかり</span></button><button type="button" data-v="その他"><span>その<ruby>他<rt>た</rt></ruby></span></button></div></div>
-      <div class="q"><div class="qt"><b>9</b><span>あなたの <ruby>年齢<rt>ねんれい</rt></ruby>は？</span></div>
-        <div class="opts" data-k="age"><button type="button" data-v="未就学"><span><ruby>未就学<rt>みしゅうがく</rt></ruby></span></button><button type="button" data-v="小学1〜3年"><span><ruby>小学<rt>しょうがく</rt></ruby>1〜3<ruby>年<rt>ねん</rt></ruby></span></button><button type="button" data-v="小学4〜6年"><span><ruby>小学<rt>しょうがく</rt></ruby>4〜6<ruby>年<rt>ねん</rt></ruby></span></button><button type="button" data-v="中学生"><span><ruby>中学生<rt>ちゅうがくせい</rt></ruby></span></button><button type="button" data-v="高校生"><span><ruby>高校生<rt>こうこうせい</rt></ruby></span></button><button type="button" data-v="おとな"><span><ruby>大人<rt>おとな</rt></ruby></span></button></div></div>
-      <div class="q"><div class="qt"><b>10</b><span><ruby>一言<rt>ひとこと</rt></ruby>どうぞ！</span><small>なくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby></small></div>
-        <textarea id="enqText" maxlength="300" placeholder="たのしかったこと、つぎに やってほしいこと など"></textarea></div>
+      <div class="q "><div class="qt"><b></b><span>ドラムかんの テーブル・いす、すわりごこちは どうだった？</span></div>
+        <div class="opts" data-k="chair"><button type="button" data-v="5"><span>😆 すごく よかった</span></button><button type="button" data-v="4"><span>😊 よかった</span></button><button type="button" data-v="3"><span>🙂 ふつう</span></button><button type="button" data-v="2"><span>😐 いまいち</span></button><button type="button" data-v="すわってない"><span>すわってない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span><ruby>友<rt>とも</rt></ruby>だちに オススメしたい？</span></div>
+        <div class="opts" data-k="rec"><button type="button" data-v="こんどはいっしょにきたい！"><span>こんどは いっしょに きたい！</span></button><button type="button" data-v="オススメしたい"><span>オススメしたい</span></button><button type="button" data-v="おはなしする"><span>おはなし する</span></button><button type="button" data-v="おはなししない"><span>おはなし しない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>また <ruby>東洋工作所<rt>とうようこうさくしょ</rt></ruby>に きたい？</span></div>
+        <div class="opts" data-k="again"><button type="button" data-v="ぜったいくる！"><span>ぜったい くる！</span></button><button type="button" data-v="くる！"><span>くる！</span></button><button type="button" data-v="もしかしたらくる"><span>もしかしたら くる</span></button><button type="button" data-v="こない"><span>こない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span><ruby>次<rt>つぎ</rt></ruby>の イベントで やってほしいことは？</span><small>いくつでも<ruby>選<rt>えら</rt></ruby>べるよ</small></div>
+        <div class="opts multi" data-k="next"><button type="button" data-v="ゲーム大会"><span>🏆 ゲーム<ruby>大会<rt>たいかい</rt></ruby></span></button><button type="button" data-v="ゲームづくり"><span>🎮 ゲームづくり</span></button><button type="button" data-v="ものづくり"><span>🔧 ものづくり・こうさく</span></button><button type="button" data-v="工場見学"><span>🏭 <ruby>工場見学<rt>こうじょうけんがく</rt></ruby></span></button><button type="button" data-v="あそび場"><span>🛝 あそび<ruby>場<rt>ば</rt></ruby></span></button><button type="button" data-v="マルシェ"><span>🌮 マルシェ</span></button><button type="button" data-v="その他"><span>✏️ その<ruby>他<rt>た</rt></ruby></span></button></div>
+        <input type="text" class="oth" maxlength="60" placeholder="やってほしいことを かいてね" hidden></div>
+      <div class="q "><div class="qt"><b></b><span>なんでも かいてね！</span><small>なくても <ruby>大丈夫<rt>だいじょうぶ</rt></ruby></small></div>
+        <textarea class="etext" maxlength="300" placeholder="たのしかったこと、つぎに やってほしいこと など"></textarea></div>
+      </div>
+<div class="grp" data-g="teen" hidden>
+      <div class="q "><div class="qt"><b></b><span><ruby>性別<rt>せいべつ</rt></ruby></span></div>
+        <div class="opts short" data-k="sex"><button type="button" data-v="男性"><span><ruby>男性<rt>だんせい</rt></ruby></span></button><button type="button" data-v="女性"><span><ruby>女性<rt>じょせい</rt></ruby></span></button><button type="button" data-v="回答しない"><span><ruby>回答<rt>かいとう</rt></ruby>しない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span><ruby>東洋工作所<rt>とうようこうさくしょ</rt></ruby>に<ruby>来<rt>き</rt></ruby>たのは<ruby>何回目<rt>なんかいめ</rt></ruby>？</span></div>
+        <div class="opts short" data-k="cnt"><button type="button" data-v="初めて"><span><ruby>初<rt>はじ</rt></ruby>めて</span></button><button type="button" data-v="2回"><span>2<ruby>回目<rt>かいめ</rt></ruby></span></button><button type="button" data-v="3回"><span>3<ruby>回目<rt>かいめ</rt></ruby></span></button><button type="button" data-v="4回"><span>4<ruby>回目<rt>かいめ</rt></ruby></span></button><button type="button" data-v="5回以上"><span>5<ruby>回以上<rt>かいいじょう</rt></ruby></span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>イベントは<ruby>楽<rt>たの</rt></ruby>しかった？</span></div>
+        <div class="opts list faces" data-k="star"><button type="button" data-v="5">😆<span><ruby>最高<rt>さいこう</rt></ruby>！</span></button><button type="button" data-v="4">😄<span>すごく<ruby>楽<rt>たの</rt></ruby>しかった</span></button><button type="button" data-v="3">😊<span><ruby>楽<rt>たの</rt></ruby>しかった</span></button><button type="button" data-v="2">🙂<span>ふつう</span></button><button type="button" data-v="1">😐<span><ruby>楽<rt>たの</rt></ruby>しくなかった</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span><ruby>今回<rt>こんかい</rt></ruby><ruby>楽<rt>たの</rt></ruby>しかったこと・<ruby>覚<rt>おぼ</rt></ruby>えていることは？</span><small>いくつでも<ruby>選<rt>えら</rt></ruby>べます</small></div>
+        <div class="opts multi" data-k="fun"><button type="button" data-v="キーホルダーづくり"><span>🔑 キーホルダーづくり</span></button><button type="button" data-v="アイシングクッキー"><span>🍪 アイシングクッキー</span></button><button type="button" data-v="ガチャガチャ"><span>🎰 ガチャガチャ</span></button><button type="button" data-v="あそび場"><span>🛝 あそび<ruby>場<rt>ば</rt></ruby></span></button><button type="button" data-v="マルシェ"><span>🌮 マルシェ</span></button><button type="button" data-v="ゲーム"><span>🎮 ゲーム</span></button><button type="button" data-v="工場見学"><span>🏭 <ruby>工場見学<rt>こうじょうけんがく</rt></ruby></span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>いちばん<ruby>好<rt>す</rt></ruby>きなゲームは？</span></div>
+        <div class="opts" data-k="game"><button type="button" data-v="TOYODASH"><span>TOYODASH</span></button><button type="button" data-v="パイプ大作戦"><span>パイプ<ruby>大作戦<rt>だいさくせん</rt></ruby></span></button><button type="button" data-v="TOYOカート"><span>TOYOカート</span></button><button type="button" data-v="ドキドキ面接"><span>ドキドキ<ruby>面接<rt>めんせつ</rt></ruby></span></button><button type="button" data-v="東洋ファイター"><span><ruby>東洋<rt>とうよう</rt></ruby>ファイター</span></button><button type="button" data-v="とよっとドロップ"><span>とよっとドロップ</span></button><button type="button" data-v="TOYOBLAST"><span>TOYOBLAST</span></button><button type="button" data-v="あそんでない"><span>あそんでない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>ドラム<ruby>缶<rt>かん</rt></ruby>のテーブル・イスの<ruby>座<rt>すわ</rt></ruby>り<ruby>心地<rt>ごこち</rt></ruby>はどうだった？</span></div>
+        <div class="opts list" data-k="chair"><button type="button" data-v="5"><span>すごく<ruby>良<rt>よ</rt></ruby>かった</span></button><button type="button" data-v="4"><span><ruby>良<rt>よ</rt></ruby>かった</span></button><button type="button" data-v="3"><span>ふつう</span></button><button type="button" data-v="2"><span>いまいち</span></button><button type="button" data-v="すわってない"><span><ruby>座<rt>すわ</rt></ruby>っていない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span><ruby>友<rt>とも</rt></ruby>だちにオススメしたい？</span></div>
+        <div class="opts list" data-k="rec"><button type="button" data-v="こんどはいっしょにきたい！"><span><ruby>今度<rt>こんど</rt></ruby>は<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>来<rt>き</rt></ruby>たい！</span></button><button type="button" data-v="オススメしたい"><span>オススメしたい</span></button><button type="button" data-v="おはなしする"><span><ruby>話<rt>はな</rt></ruby>してみる</span></button><button type="button" data-v="おはなししない"><span><ruby>話<rt>はな</rt></ruby>さない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>また<ruby>東洋工作所<rt>とうようこうさくしょ</rt></ruby>に<ruby>来<rt>き</rt></ruby>たい？</span></div>
+        <div class="opts list" data-k="again"><button type="button" data-v="ぜったいくる！"><span><ruby>絶対<rt>ぜったい</rt></ruby><ruby>来<rt>く</rt></ruby>る！</span></button><button type="button" data-v="くる！"><span><ruby>来<rt>く</rt></ruby>る！</span></button><button type="button" data-v="もしかしたらくる"><span>もしかしたら<ruby>来<rt>く</rt></ruby>る</span></button><button type="button" data-v="こない"><span><ruby>来<rt>こ</rt></ruby>ない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span><ruby>次<rt>つぎ</rt></ruby>のイベントでやってほしいことは？</span><small>いくつでも<ruby>選<rt>えら</rt></ruby>べます</small></div>
+        <div class="opts multi" data-k="next"><button type="button" data-v="ゲーム大会"><span>🏆 ゲーム<ruby>大会<rt>たいかい</rt></ruby></span></button><button type="button" data-v="ゲームづくり"><span>🎮 ゲームづくり</span></button><button type="button" data-v="ものづくり"><span>🔧 ものづくり・こうさく</span></button><button type="button" data-v="工場見学"><span>🏭 <ruby>工場見学<rt>こうじょうけんがく</rt></ruby></span></button><button type="button" data-v="あそび場"><span>🛝 あそび<ruby>場<rt>ば</rt></ruby></span></button><button type="button" data-v="マルシェ"><span>🌮 マルシェ</span></button><button type="button" data-v="その他"><span>✏️ その<ruby>他<rt>た</rt></ruby></span></button></div>
+        <input type="text" class="oth" maxlength="60" placeholder="やってほしいことを書いてね" hidden></div>
+      <div class="q "><div class="qt"><b></b><span>なんでも<ruby>書<rt>か</rt></ruby>いてね！</span><small>なくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby></small></div>
+        <textarea class="etext" maxlength="300" placeholder="楽しかったこと、次にやってほしいことなど"></textarea></div>
+      </div>
+      <div class="grp" data-g="adult" hidden>
+      <div class="q "><div class="qt"><b></b><span>性別</span></div>
+        <div class="opts short" data-k="sex"><button type="button" data-v="男性"><span>男性</span></button><button type="button" data-v="女性"><span>女性</span></button><button type="button" data-v="回答しない"><span>回答しない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>イベントを何で知りましたか？</span><small>いくつでも</small></div>
+        <div class="opts multi" data-k="know"><button type="button" data-v="公式HP"><span>公式HP</span></button><button type="button" data-v="チラシ"><span>チラシ</span></button><button type="button" data-v="市のLINE"><span>市のLINE</span></button><button type="button" data-v="東洋工作所のSNS"><span>東洋工作所のSNS</span></button><button type="button" data-v="口コミ"><span>口コミ</span></button><button type="button" data-v="その他"><span>その他</span></button></div>
+        <input type="text" class="oth" maxlength="60" placeholder="何で知ったかをご記入ください" hidden></div>
+      <div class="q "><div class="qt"><b></b><span>鳥飼ナイトマーケットに来たのは何回ですか？</span></div>
+        <div class="opts short" data-k="nm"><button type="button" data-v="1回"><span>1回</span></button><button type="button" data-v="2回"><span>2回</span></button><button type="button" data-v="3回以上"><span>3回以上</span></button><button type="button" data-v="ない"><span>来たことはない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>何人で来ましたか？</span><small>ご自身もふくめて</small></div>
+        <div class="opts short" data-k="num"><button type="button" data-v="ひとり"><span>ひとり</span></button><button type="button" data-v="2人"><span>2人</span></button><button type="button" data-v="3人"><span>3人</span></button><button type="button" data-v="4人"><span>4人</span></button><button type="button" data-v="5人以上"><span>5人以上</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>イベントの満足度は？</span></div>
+        <div class="opts list faces" data-k="star"><button type="button" data-v="5">😆<span>とても満足</span></button><button type="button" data-v="4">😊<span>満足</span></button><button type="button" data-v="3">🙂<span>ふつう</span></button><button type="button" data-v="2">😐<span>やや不満</span></button><button type="button" data-v="1">😞<span>不満</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>今回 楽しかったこと・印象に残ったことは？</span><small>いくつでも</small></div>
+        <div class="opts multi" data-k="fun"><button type="button" data-v="キーホルダーづくり"><span>🔑 キーホルダーづくり</span></button><button type="button" data-v="アイシングクッキー"><span>🍪 アイシングクッキー</span></button><button type="button" data-v="ガチャガチャ"><span>🎰 ガチャガチャ</span></button><button type="button" data-v="あそび場"><span>🛝 あそび場</span></button><button type="button" data-v="マルシェ"><span>🌮 マルシェ</span></button><button type="button" data-v="ゲーム"><span>🎮 ゲーム</span></button><button type="button" data-v="工場見学"><span>🏭 工場見学</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>ドラム缶テーブル・チェアの座り心地はいかがでしたか？</span></div>
+        <div class="opts list" data-k="chair"><button type="button" data-v="5"><span>非常に満足</span></button><button type="button" data-v="4"><span>満足</span></button><button type="button" data-v="3"><span>普通</span></button><button type="button" data-v="2"><span>不満</span></button><button type="button" data-v="1"><span>非常に不満</span></button><button type="button" data-v="座っていない"><span>座っていない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>ドラム缶家具で、お気に入りのカラーはありましたか？</span><small>いくつでも</small></div>
+        <div class="opts multi" data-k="color"><button type="button" data-v="オレンジ"><span>🟠 オレンジ</span></button><button type="button" data-v="水色"><span>🩵 水色</span></button><button type="button" data-v="青緑"><span>🟢 青緑</span></button><button type="button" data-v="黒"><span>⚫ 黒</span></button><button type="button" data-v="その他"><span>その他</span></button><button type="button" data-v="特になし"><span>特になし</span></button></div>
+        <input type="text" class="oth" maxlength="60" placeholder="お気に入りの色をご記入ください" hidden></div>
+      <div class="q "><div class="qt"><b></b><span>ドラム缶家具を購入したいと思いますか？</span><small class="rkt">🛒 楽天市場で販売中！ <a href="https://item.rakuten.co.jp/funtureprod/drm250324/" target="_blank" rel="noopener">商品ページを見る ▶</a></small></div>
+        <div class="opts list" data-k="buy"><button type="button" data-v="購入したい"><span>購入したい</span></button><button type="button" data-v="楽天市場を覗いてみたい"><span>楽天市場を覗いてみたい</span></button><button type="button" data-v="どちらとも思わない"><span>どちらとも思わない</span></button><button type="button" data-v="購入したくない"><span>購入したくない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>友人・知人にすすめたいですか？</span></div>
+        <div class="opts list" data-k="rec"><button type="button" data-v="ぜひすすめたい"><span>ぜひすすめたい</span></button><button type="button" data-v="すすめたい"><span>すすめたい</span></button><button type="button" data-v="どちらともいえない"><span>どちらともいえない</span></button><button type="button" data-v="すすめない"><span>すすめない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>また東洋工作所に来たいですか？</span></div>
+        <div class="opts list" data-k="again"><button type="button" data-v="ぜひ来たい"><span>ぜひ来たい</span></button><button type="button" data-v="来たい"><span>来たい</span></button><button type="button" data-v="どちらともいえない"><span>どちらともいえない</span></button><button type="button" data-v="来ない"><span>来ない</span></button></div></div>
+      <div class="q "><div class="qt"><b></b><span>次のイベントでやってほしいことは？</span><small>いくつでも</small></div>
+        <div class="opts multi" data-k="next"><button type="button" data-v="ゲーム大会"><span>🏆 ゲーム大会</span></button><button type="button" data-v="ゲームづくり"><span>🎮 ゲームづくり</span></button><button type="button" data-v="ものづくり"><span>🔧 ものづくり・こうさく</span></button><button type="button" data-v="工場見学"><span>🏭 工場見学</span></button><button type="button" data-v="あそび場"><span>🛝 あそび場</span></button><button type="button" data-v="マルシェ"><span>🌮 マルシェ</span></button><button type="button" data-v="その他"><span>✏️ その他</span></button></div>
+        <input type="text" class="oth" maxlength="60" placeholder="やってほしいことをご記入ください" hidden></div>
+      <div class="q "><div class="qt"><b></b><span>良かった事・悪かった事、ご意見・ご感想をお聞かせください</span><small>任意</small></div>
+        <textarea class="etext" maxlength="300" placeholder="良かった事、悪かった事、ご意見・ご感想など"></textarea></div>
+      </div>
+      <div class="grpend" hidden>
       <p class="enqnote">※<ruby>名前<rt>なまえ</rt></ruby>や<ruby>連絡先<rt>れんらくさき</rt></ruby>は<ruby>書<rt>か</rt></ruby>かなくて<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。<br>みんなの<ruby>答<rt>こた</rt></ruby>えは、<ruby>東洋工作所<rt>とうようこうさくしょ</rt></ruby>のイベントづくりに<ruby>役立<rt>やくだ</rt></ruby>てます。</p>
       <div style="text-align:center"><button type="button" class="btn" id="enqSend">📮 <ruby>送<rt>おく</rt></ruby>る！</button></div>
       <div class="enqmsg" id="enqMsg"></div>
+          </div>
     </form>
     <div class="enqdone" id="enqDone">
       <div style="font-size:60px">🎉</div><h3>ありがとう！</h3><p>アンケートを<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>ったよ。</p>
@@ -868,19 +931,36 @@ function tick(){ cx.clearRect(0,0,cf.width,cf.height);
 
 /* QRなどで #enquete 付きで来たら、読み込み後にもう一度アンケートへ移動 */
 (function(){if(!location.hash)return;const go=()=>{const el=document.querySelector(location.hash);if(el)el.scrollIntoView({block:'start'})};addEventListener('load',()=>{go();setTimeout(go,400)})})();
-/* アンケート（Firebase /survey に保存） */
+/* アンケート（Firebase /survey に保存）：最初に年れいをえらぶと、こども用／おとな用のしつもんに切りかわる */
 (function(){
   const DB='https://toyo-game-default-rtdb.asia-southeast1.firebasedatabase.app', f=document.getElementById('enqForm'); if(!f) return;
+  const KIDS=['未就学','小学1〜3年','小学4〜6年','中学生'];
   let done=false;try{done=localStorage.getItem('toyo_enq_done')==='1'}catch(e){}
   if(done){f.style.display='none';document.getElementById('enqDone').style.display='block'}
+  /* 小学生まではふりがな付き、中学生は漢字だけ（ふりがな無し） */
+  const RB=[...f.querySelectorAll('.grp[data-g="teen"] ruby')].map(r=>{const rt=r.querySelector('rt'),kana=rt?rt.textContent:'';if(rt)rt.remove();const s=document.createElement('span');s.className='rb';s.dataset.k=r.textContent;s.dataset.r=kana;s.textContent=r.textContent;r.replaceWith(s);return s});
+  function setKana(on){RB.forEach(s=>s.textContent=on?s.dataset.r:s.dataset.k)}
+  let grp='';
+  function setGrp(g){if(g===grp)return;const first=!grp;grp=g;
+    f.querySelectorAll('.grp').forEach(el=>el.hidden=el.dataset.g!==g);f.querySelector('.grpend').hidden=false;
+    f.querySelectorAll('.grp[data-g="'+g+'"] .q').forEach((q,i)=>{q.querySelector('.qt b').textContent=i+1});
+    document.getElementById('enqMsg').innerHTML='';
+    if(first){const q1=f.querySelector('.grp[data-g="'+g+'"] .q');if(q1)setTimeout(()=>q1.scrollIntoView({behavior:'smooth',block:'center'}),150)}}
   f.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(g.classList.contains('multi'))b.classList.toggle('on');else{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-    if(g.dataset.k==='next'){const o=g.querySelector('button[data-v="その他"]').classList.contains('on'),i=document.getElementById('nextOther');i.hidden=!o;if(o&&b.dataset.v==='その他')i.focus()}}));
-  const val=g=>{const on=[...g.querySelectorAll('button.on')];const v=on.map(b=>b.dataset.v||b.textContent.replace(/^[^\wぁ-んァ-ヶ一-龠A-Za-z]+/,'').trim());return g.classList.contains('multi')?v:(v[0]||'')};
+    if(g.dataset.k==='age'){setGrp(b.dataset.v==='中学生'?'teen':KIDS.includes(b.dataset.v)?'kid':'adult')}
+    if(g.dataset.k==='next'||g.dataset.k==='know'||g.dataset.k==='color'){const o=g.querySelector('button[data-v="その他"]').classList.contains('on'),i=g.parentElement.querySelector('.oth');i.hidden=!o;if(o&&b.dataset.v==='その他')i.focus()}}));
+  const val=g=>{const v=[...g.querySelectorAll('button.on')].map(b=>b.dataset.v);return g.classList.contains('multi')?v:(v[0]||'')};
   document.getElementById('enqSend').addEventListener('click',async()=>{
-    const d={t:Date.now()};f.querySelectorAll('.opts').forEach(g=>{d[g.dataset.k]=val(g)});d.text=document.getElementById('enqText').value.trim().slice(0,300);if((d.next||[]).includes('その他')){const o=document.getElementById('nextOther').value.trim().slice(0,60);if(o)d.nextOther=o}
     const msg=document.getElementById('enqMsg');
-    if(!d.star){msg.innerHTML='3の「'+'<ruby>今日<rt>きょう</rt></ruby>は どうだった？」を'+'<ruby>選<rt>えら</rt></ruby>んでね！';return}
+    if(!grp){msg.innerHTML='さいしょの「あなたの <ruby>年齢<rt>ねんれい</rt></ruby>は？」を <ruby>選<rt>えら</rt></ruby>んでね！';return}
+    const box=f.querySelector('.grp[data-g="'+grp+'"]');
+    const d={t:Date.now(),age:val(f.querySelector('.agesel'))};
+    box.querySelectorAll('.opts').forEach(g=>{d[g.dataset.k]=val(g)});
+    d.text=box.querySelector('.etext').value.trim().slice(0,300);
+    [['next','nextOther'],['know','knowOther'],['color','colorOther']].forEach(([k,ok])=>{const g=box.querySelector('[data-k="'+k+'"]');if(g&&(d[k]||[]).includes('その他')){const o=g.parentElement.querySelector('.oth').value.trim().slice(0,60);if(o)d[ok]=o}})
+    if(!d.star){msg.innerHTML=grp!=='adult'?'「イベントは たのしかった？」を えらんでね！':'「イベントの満足度」をお選びください。';return}
+    Object.keys(d).forEach(k=>{if(d[k]===''||(Array.isArray(d[k])&&!d[k].length))delete d[k]});
     const btn=document.getElementById('enqSend');btn.disabled=true;msg.style.color='#555';msg.innerHTML='<ruby>送<rt>おく</rt></ruby>っています…';
     try{const r=await fetch(DB+'/survey.json',{method:'POST',body:JSON.stringify(d)});if(!r.ok)throw 0;
       try{localStorage.setItem('toyo_enq_done','1')}catch(e){}
