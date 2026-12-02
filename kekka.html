@@ -30,7 +30,7 @@ main{max-width:980px;margin:0 auto;padding:18px;display:grid;grid-template-colum
 .per{font-size:13px;display:flex;align-items:center;gap:4px}.per input{font:inherit;padding:3px 6px;border-radius:6px;border:0}.ex{font-size:12px;color:#ffd23f;width:100%}
 @media print{.per input{border:0;background:none;color:#000;padding:0}.ex{color:#666}}
 .pdate{display:none}
-@page{size:A4;margin:12mm}
+@page{size:A4 portrait;margin:10mm}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff}
@@ -43,6 +43,20 @@ main{max-width:980px;margin:0 auto;padding:18px;display:grid;grid-template-colum
  .wide{break-inside:auto}
  .cm{break-inside:avoid}
  #msg{display:none!important}
+}
+
+@media print{
+ html,body{width:190mm}
+ main{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .box{padding:8px 10px;border-radius:12px}
+ .box h2{font-size:12.5px;margin-bottom:6px}
+ .row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 1.8em;font-size:10.5px;margin:3px 0;gap:4px}
+ .bar{height:10px}
+ .big{font-size:30px}
+ .box.wide{grid-column:1/-1;break-before:page;page-break-before:always;break-inside:auto}
+ .box.wide.oth{break-before:auto;page-break-before:auto}
+ .cm{font-size:12px;padding:5px 0;line-height:1.5}
+ .cm small{display:inline-block;min-width:16em}
 }
 #gsel button{opacity:.55}#gsel button.on{opacity:1;font-weight:800;outline:2px solid #f36a21}@media print{#gsel{display:none}}
 </style>
@@ -94,7 +108,7 @@ function render(){
  if(G!=='adult')h+=box('star',kid,SL.kid).replace('満足度','満足度（こども）')+box('fun',kid).replace('（複数）','（こども・複数）')+box('game',kid)+box('rec',kid,null,KO.rec).replace('？','？（こども）')+box('again',kid,null,KO.again).replace('？','？（こども）')+(kid.some(r=>r.nm)?box('nm',kid,null,KO.nm).replace('回数','回数（こども）'):'')+box('cnt',kid).replace('（おとな）','（こども）')+box('chair',kid,CHL.kid,KO.chair).replace('座り心地','座り心地（こども）')+box('next',kid).replace('（複数）','（こども・複数）');
  if(G!=='kid')h+=box('star',adl,SL.adult).replace('満足度','満足度（おとな）')+box('fun',adl).replace('（複数）','（おとな・複数）')+box('rec',adl,null,AO.rec).replace('？','？（おとな）')+box('again',adl,null,AO.again).replace('？','？（おとな）')+box('nm',adl,null,AO.nm).replace('回数','回数（おとな）')+box('chair',adl,CHL.adult,AO.chair).replace('座り心地','座り心地（おとな）')+box('color',adl)+(adl.some(r=>r.colorOther)?'<div class="box"><h2>お気に入りのカラー「その他」</h2>'+adl.filter(r=>r.colorOther).map(r=>'<div class="cm">'+esc(r.colorOther)+'</div>').join('')+'</div>':'')+box('buy',adl)+box('know',adl)+(adl.some(r=>r.knowOther)?'<div class="box"><h2>何で知ったか「その他」</h2>'+adl.filter(r=>r.knowOther).map(r=>'<div class="cm">'+esc(r.knowOther)+'</div>').join('')+'</div>':'')+(adl.some(r=>r.cnt)?box('cnt',adl):'')+box('num',adl)+box('next',adl).replace('（複数）','（おとな・複数）')+
   '';
- h+=box('sex',rs)+(oth.length?'<div class="box wide"><h2>次のイベントでやってほしいこと「その他」（'+oth.length+'件）</h2>'+oth.map(r=>'<div class="cm">'+(isKid(r)?'【こども】':'【おとな】')+esc(r.nextOther)+'</div>').join('')+'</div>':'')+box('age',rs)+'<div class="box wide"><h2>ひとこと・ご意見（'+cms.length+'件）</h2>'+(cms.map(r=>'<div class="cm"><small>'+new Date(r.t).toLocaleString('ja-JP')+'　'+(isKid(r)?'こども':'おとな')+'・'+esc([].concat(r.age||'').join('・'))+'</small>'+esc(r.text)+'</div>').join('')||'なし')+'</div>';
+ h+=box('sex',rs)+(oth.length?'<div class="box wide oth"><h2>次のイベントでやってほしいこと「その他」（'+oth.length+'件）</h2>'+oth.map(r=>'<div class="cm">'+(isKid(r)?'【こども】':'【おとな】')+esc(r.nextOther)+'</div>').join('')+'</div>':'')+box('age',rs)+'<div class="box wide"><h2>ひとこと・ご意見（'+cms.length+'件）</h2>'+(cms.map(r=>'<div class="cm"><small>'+new Date(r.t).toLocaleString('ja-JP')+'　'+(isKid(r)?'こども':'おとな')+'・'+esc([].concat(r.age||'').join('・'))+'</small>'+esc(r.text)+'</div>').join('')||'なし')+'</div>';
  document.getElementById('main').innerHTML=h;
 }
 /* 紙のアンケート（11/28 当日分・PDFから入力。paper=PDFのページ番号） */
